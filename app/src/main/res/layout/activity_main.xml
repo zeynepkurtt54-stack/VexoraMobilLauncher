@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121417"
+    android:padding="20dp">
+
+    <!-- Sağ En Üst Developer Yazısı -->
+    <TextView
+        android:id="@+id/tvDeveloper"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:background="#1E2229"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        android:text="Developer: Sukabi32"
+        android:textColor="#FFB300"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <!-- Sol Üst Başlık -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VEXORA LAUNCHER"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mobil Multiplayer &amp; Mod İstemcisi"
+            android:textColor="#9AA4B2"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Orta Kart: Sürüm ve Loader Seçimi -->
+    <LinearLayout
+        android:layout_width="420dp"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:background="#1B1F26"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kullanıcı Adı (Multiplayer)"
+            android:textColor="#CFD8DC"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etUsername"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:background="#262B34"
+            android:hint="Oyuncu adınızı girin..."
+            android:paddingHorizontal="12dp"
+            android:singleLine="true"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#788290" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Minecraft Sürümü Seçin"
+            android:textColor="#CFD8DC"
+            android:textSize="13sp" />
+
+        <Spinner
+            android:id="@+id/spinnerVersion"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:background="#262B34"
+            android:paddingHorizontal="10dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mod / Yükleyici Seçin"
+            android:textColor="#CFD8DC"
+            android:textSize="13sp" />
+
+        <RadioGroup
+            android:id="@+id/rgLoader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbFabric"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Fabric"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rbOptifine"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="OptiFine"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rbVanilla"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Vanilla"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnPlay"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:backgroundTint="#FF9800"
+            android:text="OYNA (MULTIPLAYER BAŞLAT)"
+            android:textColor="#121417"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvServerInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Sunucu IP: vexorapvp.gamesrv.top (Kopyalamak için dokun)"
+            android:textColor="#4FC3F7"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</RelativeLayout>
