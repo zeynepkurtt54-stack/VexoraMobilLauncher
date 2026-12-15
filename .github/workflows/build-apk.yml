@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -20,22 +20,49 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Generate Gradle Wrapper if missing
+      - name: Configure Android SDK and accept licenses
         run: |
+          set -e
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [ ! -d "$SDK_DIR" ]; then
+            SDK_DIR="/usr/lib/android-sdk"
+          fi
+          echo "sdk.dir=$SDK_DIR" > local.properties
+          export ANDROID_HOME="$SDK_DIR"
+          export ANDROID_SDK_ROOT="$SDK_DIR"
+          if command -v sdkmanager >/dev/null 2>&1; then
+            yes | sdkmanager --licenses >/dev/null 2>&1 || true
+            sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null 2>&1 || true
+          fi
+
+      - name: Ensure Gradle Wrapper exists
+        run: |
+          set -e
           if [ ! -f "./gradlew" ]; then
-            gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon
+            mkdir -p gradle/wrapper
+            cat <<'EOF' > gradle/wrapper/gradle-wrapper.properties
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.7-bin.zip
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+EOF
+            cat <<'EOF' > gradlew
+#!/usr/bin/env sh
+exec java -jar gradle/wrapper/gradle-wrapper.jar "$@"
+EOF
+            GRADLE_JAR_URL="https://raw.githubusercontent.com/gradle/gradle/v8.7.0/gradle/wrapper/gradle-wrapper.jar"
+            curl -fsSL "$GRADLE_JAR_URL" -o gradle/wrapper/gradle-wrapper.jar
           fi
           chmod +x ./gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Upload APK artifact
+      - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: VexoraMobilLauncher-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
           
